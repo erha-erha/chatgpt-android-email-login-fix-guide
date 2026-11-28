@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 600" width="940" height="600">
+  <defs>
+    <style>
+      .bg { fill: #0d1117; }
+      .phone { fill: #161b22; stroke: #30363d; stroke-width: 2.5; }
+      .screen { fill: #121316; }
+      .title { fill: #f0f6fc; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 20px; font-weight: 700; }
+      .sub { fill: #8b949e; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12px; }
+      .ui-bar { fill: #e3e3e3; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 15px; font-weight: 600; }
+      .ui-h1 { fill: #e3e3e3; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 22px; font-weight: 500; }
+      .ui-h2 { fill: #e3e3e3; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13.5px; font-weight: 600; }
+      .ui-body { fill: #c4c7c5; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11px; }
+      .ui-link { fill: #8ab4f8; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 11px; }
+      .ui-card { fill: #1e1f22; stroke: #2c2e33; stroke-width: 1.2; }
+      .toggle-track { fill: #3c4043; stroke: #8e918f; stroke-width: 1.5; }
+      .toggle-thumb { fill: #8e918f; }
+      .callout-warn { fill: #1f1717; stroke: #f85149; stroke-width: 1.5; }
+      .callout-info { fill: #161b22; stroke: #30363d; stroke-width: 1.5; }
+      .tag-err { fill: #f85149; font-family: 'JetBrains Mono', Consolas, monospace; font-size: 12px; font-weight: 700; }
+      .tag-info { fill: #79c0ff; font-family: 'JetBrains Mono', Consolas, monospace; font-size: 12px; font-weight: 700; }
+      .desc { fill: #c9d1d9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12.5px; }
+      .code { fill: #79c0ff; font-family: 'JetBrains Mono', Consolas, monospace; font-size: 11px; }
+      .line-err { stroke: #f85149; stroke-width: 1.8; stroke-dasharray: 5,4; fill: none; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="940" height="600" rx="14"/>
+  <text x="28" y="38" class="title">Pitfall #4 Simulated UI: Google Account "Sign-in prompts" Setting</text>
+  <text x="28" y="60" class="sub">Simulated UI mockup (no personal data) · Web entry: myaccount.google.com/connections/settings</text>
+
+  <!-- Phone Frame -->
+  <rect class="phone" x="34" y="82" width="320" height="486" rx="30"/>
+  <rect class="screen" x="46" y="96" width="296" height="458" rx="22"/>
+
+  <!-- Generic Status Bar -->
+  <text x="68" y="120" class="sub">12:00</text>
+  <text x="276" y="120" class="sub">Wi-Fi 100%</text>
+
+  <!-- Google Account App Bar -->
+  <text x="66" y="156" class="ui-bar">←  Google Account</text>
+  <circle cx="272" cy="150" r="10" fill="none" stroke="#9aa0a6" stroke-width="1.5"/>
+  <text x="272" y="154" text-anchor="middle" fill="#9aa0a6" font-size="11" font-family="sans-serif">?</text>
+  <circle cx="310" cy="150" r="14" fill="#3b7a57" stroke="#58a6ff" stroke-width="1.8"/>
+  <text x="310" y="155" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700" font-family="sans-serif">U</text>
+
+  <!-- Page Content -->
+  <text x="68" y="202" class="ui-h1">Settings</text>
+  <text x="68" y="240" class="ui-h2">Signing in with Google</text>
+
+  <text x="68" y="266" class="ui-body">Allow Google to display sign-in prompts on</text>
+  <text x="68" y="284" class="ui-body">Android, Chrome, and supported browsers.</text>
+
+  <text x="68" y="312" class="ui-body">This applies whenever you sign in to third-party</text>
+  <text x="68" y="330" class="ui-body">apps or sites using "Sign in with Google".</text>
+
+  <text x="68" y="360" class="ui-body">Learn more about <tspan class="ui-link">Sign-in prompts</tspan></text>
+
+  <!-- Setting Card with Toggle OFF -->
+  <rect class="ui-card" x="64" y="384" width="260" height="114" rx="12"/>
+  <text x="80" y="414" class="ui-h2">Google Account sign-in</text>
+  <text x="80" y="432" class="ui-h2">prompts</text>
+  <text x="80" y="456" class="ui-body">Show prompts on Android,</text>
+  <text x="80" y="472" class="ui-body">Chrome &amp; supported browsers</text>
+
+  <!-- Toggle Switch (OFF) -->
+  <rect class="toggle-track" x="262" y="418" width="46" height="26" rx="13"/>
+  <circle class="toggle-thumb" cx="276" cy="431" r="8"/>
+  <text x="285" y="462" text-anchor="middle" fill="#8b949e" font-size="10" font-family="sans-serif">OFF</text>
+
+  <!-- Connector lines -->
+  <path class="line-err" d="M 324 150 L 392 150 L 392 154 L 424 154"/>
+  <path class="line-err" d="M 308 431 L 424 431"/>
+
+  <!-- Right Callout 1 -->
+  <rect class="callout-info" x="424" y="96" width="484" height="164" rx="10"/>
+  <text x="442" y="124" class="tag-info">Limit 1 · Per-Account Only (Not Device-Wide)</text>
+  <text x="442" y="150" class="desc">The top-right avatar represents only ONE selected Google account.</text>
+  <text x="442" y="172" class="desc">With 10 signed-in accounts, toggling it requires switching through</text>
+  <text x="442" y="194" class="desc">accounts one by one, and cloud-to-GMS sync often lags behind.</text>
+  <text x="442" y="236" class="code">myaccount.google.com/connections/settings</text>
+
+  <!-- Right Callout 2 -->
+  <rect class="callout-warn" x="424" y="284" width="484" height="268" rx="10"/>
+  <text x="442" y="312" class="tag-err">Limit 2 · Why ChatGPT Still Spins Even After Toggling It Off</text>
+  <text x="442" y="340" class="desc">When opening ChatGPT's email login screen, AutomaticCredentialDiscovery</text>
+  <text x="442" y="362" class="desc">invokes Jetpack CredentialManager with:</text>
+  <text x="442" y="388" class="code">GetGoogleIdOption.setFilterByAuthorizedAccounts(false)</text>
+  <text x="442" y="416" class="desc">Real-device logcat -b events verified that even after turning this</text>
+  <text x="442" y="438" class="desc">switch off and relaunching ChatGPT, CredentialSelectorActivity</text>
+  <text x="442" y="460" class="desc">still launches and dies in 2ms (am_wtf / error during init).</text>
+  <text x="442" y="492" class="desc">Disabling sign-in prompts alone does not prevent the 500KB Binder</text>
+  <text x="442" y="514" class="desc">overflow; CredentialManagerService must be skipped at boot.</text>
+  <text x="442" y="538" class="code">Verdict: Tested &amp; confirmed ineffective.</text>
+</svg>

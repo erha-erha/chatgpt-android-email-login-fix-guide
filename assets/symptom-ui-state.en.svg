@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 620" width="940" height="620">
+  <defs>
+    <style>
+      .bg { fill: #0d1117; }
+      .phone { fill: #161b22; stroke: #30363d; stroke-width: 2.5; }
+      .screen { fill: #0f1115; }
+      .title { fill: #f0f6fc; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 20px; font-weight: 700; }
+      .sub { fill: #8b949e; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12px; }
+      .lbl { fill: #c9d1d9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; }
+      .btn-disabled { fill: #21262d; stroke: #30363d; stroke-width: 1.5; }
+      .btn-disabled-txt { fill: #6e7681; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12.5px; font-weight: 600; }
+      .input-box { fill: #161b22; stroke: #58a6ff; stroke-width: 1.8; }
+      .callout-card { fill: #161b22; stroke: #30363d; stroke-width: 1.5; }
+      .callout-warn { fill: #1f1717; stroke: #f85149; stroke-width: 1.5; }
+      .callout-ok { fill: #122117; stroke: #3fb950; stroke-width: 1.5; }
+      .tag-err { fill: #f85149; font-family: 'JetBrains Mono', Consolas, monospace; font-size: 12px; font-weight: 700; }
+      .tag-ok { fill: #3fb950; font-family: 'JetBrains Mono', Consolas, monospace; font-size: 12px; font-weight: 700; }
+      .code { fill: #79c0ff; font-family: 'JetBrains Mono', Consolas, monospace; font-size: 11px; }
+      .desc { fill: #c9d1d9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 12.5px; }
+      .line-err { stroke: #f85149; stroke-width: 1.8; stroke-dasharray: 5,4; fill: none; }
+      .line-ok { stroke: #3fb950; stroke-width: 1.8; stroke-dasharray: 5,4; fill: none; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="940" height="620" rx="14"/>
+  <text x="28" y="38" class="title">Simulated UI State: Frozen ChatGPT Email Login Screen (with uiautomator Properties)</text>
+  <text x="28" y="60" class="sub">ChatGPT Android 1.2026.328 · Permanently stuck in isLoading=true upon entering the email login screen</text>
+
+  <!-- Phone Frame -->
+  <rect class="phone" x="34" y="82" width="320" height="506" rx="30"/>
+  <rect class="screen" x="46" y="96" width="296" height="478" rx="22"/>
+
+  <!-- Status bar & Back -->
+  <text x="66" y="120" class="sub">12:00</text>
+  <text x="276" y="120" class="sub">Wi-Fi 100%</text>
+  <circle cx="72" cy="148" r="14" fill="#21262d"/>
+  <text x="67" y="153" class="lbl">←</text>
+
+  <!-- ChatGPT Header -->
+  <circle cx="194" cy="192" r="24" fill="#1f242c" stroke="#30363d" stroke-width="1.5"/>
+  <text x="194" y="197" text-anchor="middle" class="lbl" font-weight="700">GPT</text>
+  <text x="194" y="236" text-anchor="middle" class="title" font-size="18">Log in or sign up</text>
+  <text x="194" y="256" text-anchor="middle" class="sub" font-size="11">Get smarter responses, upload files, images &amp; more.</text>
+
+  <!-- Email Input (enabled=true) -->
+  <rect class="input-box" x="68" y="278" width="252" height="44" rx="10"/>
+  <text x="84" y="305" class="lbl">Email address</text>
+
+  <!-- Spinning Continue Button (ProgressBar, enabled=false) -->
+  <rect class="btn-disabled" x="68" y="336" width="252" height="44" rx="22"/>
+  <circle cx="194" cy="358" r="10" fill="none" stroke="#6e7681" stroke-width="2.5" stroke-dasharray="42 18"/>
+
+  <!-- Button 2: Sign up without email (enabled=false) -->
+  <rect class="btn-disabled" x="68" y="392" width="252" height="40" rx="20"/>
+  <text x="194" y="417" text-anchor="middle" class="btn-disabled-txt">Sign up without email</text>
+
+  <!-- Divider -->
+  <line x1="68" y1="450" x2="174" y2="450" stroke="#30363d" stroke-width="1"/>
+  <text x="194" y="454" text-anchor="middle" class="sub">OR</text>
+  <line x1="214" y1="450" x2="320" y2="450" stroke="#30363d" stroke-width="1"/>
+
+  <!-- Button 3: Google (enabled=false) -->
+  <rect class="btn-disabled" x="68" y="468" width="252" height="40" rx="20"/>
+  <text x="194" y="493" text-anchor="middle" class="btn-disabled-txt">Continue with Google</text>
+
+  <!-- Button 4: Phone (enabled=false) -->
+  <rect class="btn-disabled" x="68" y="518" width="252" height="40" rx="20"/>
+  <text x="194" y="543" text-anchor="middle" class="btn-disabled-txt">Continue with phone</text>
+
+  <!-- Connector lines -->
+  <path class="line-ok" d="M 320 300 L 402 300 L 402 156 L 424 156"/>
+  <path class="line-err" d="M 320 358 L 424 358"/>
+  <path class="line-err" d="M 320 412 L 386 412 L 386 476 L 424 476"/>
+  <path class="line-err" d="M 320 488 L 386 488"/>
+  <path class="line-err" d="M 320 538 L 386 538 L 386 476"/>
+
+  <!-- Right Callout 1 -->
+  <rect class="callout-ok" x="424" y="96" width="484" height="108" rx="10"/>
+  <text x="442" y="122" class="tag-ok">EditText · enabled="true"</text>
+  <text x="442" y="146" class="desc">The email input field accepts text normally, but typing an email</text>
+  <text x="442" y="166" class="desc">never unlocks the spinning Continue button below it.</text>
+  <text x="442" y="190" class="code">class="android.widget.EditText" clickable="true" enabled="true"</text>
+
+  <!-- Right Callout 2 -->
+  <rect class="callout-warn" x="424" y="224" width="484" height="176" rx="10"/>
+  <text x="442" y="250" class="tag-err">Core Symptom: Continue Replaced by ProgressBar · enabled="false"</text>
+  <text x="442" y="274" class="desc">Instead of showing "Continue", the button stays a gray spinner forever.</text>
+  <text x="442" y="298" class="desc">Cause: Entering this screen triggers AutomaticCredentialDiscovery,</text>
+  <text x="442" y="320" class="desc">which awaits Android CredentialManager while locking the UI.</text>
+  <text x="442" y="342" class="desc">The selector crashes in 2ms (500KB Binder overflow) with no callback.</text>
+  <text x="442" y="376" class="code">class="android.widget.ProgressBar" enabled="false" bounds="[72,1347][1008,1491]"</text>
+
+  <!-- Right Callout 3 -->
+  <rect class="callout-card" x="424" y="420" width="484" height="168" rx="10"/>
+  <text x="442" y="446" class="tag-err">Collateral Lockout: All 3 Buttons Below Are enabled="false"</text>
+  <text x="442" y="472" class="desc">• "Sign up without email" → enabled="false"</text>
+  <text x="442" y="494" class="desc">• "Continue with Google" → enabled="false"</text>
+  <text x="442" y="516" class="desc">• "Continue with phone" → enabled="false" (cannot bypass by tapping it)</text>
+  <text x="442" y="546" class="desc">• Observed open TCP/UDP sockets for ChatGPT UID while spinning: 0</text>
+  <text x="442" y="566" class="desc">  (100% ruling out network, VPN, DNS, or Cloudflare timeouts).</text>
+</svg>
