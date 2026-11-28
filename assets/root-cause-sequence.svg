@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 650" width="980" height="650">
+  <defs>
+    <style>
+      .bg { fill: #0d1117; }
+      .h1 { fill: #f0f6fc; font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; font-size: 20px; font-weight: 700; }
+      .h2 { fill: #f0f6fc; font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; font-size: 14px; font-weight: 700; }
+      .sub { fill: #8b949e; font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; font-size: 12px; }
+      .txt { fill: #e6edf3; font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif; font-size: 12px; }
+      .mono { fill: #79c0ff; font-family: 'JetBrains Mono', Consolas, monospace; font-size: 11px; }
+      .band-err { fill: #1a1215; stroke: #f85149; stroke-width: 1.5; }
+      .band-warn { fill: #1c1912; stroke: #d29922; stroke-width: 1.5; }
+      .band-ok { fill: #101f16; stroke: #3fb950; stroke-width: 1.5; }
+      .box { fill: #161b22; stroke: #30363d; stroke-width: 1.4; }
+      .box-err { fill: #281417; stroke: #f85149; stroke-width: 1.6; }
+      .box-warn { fill: #292112; stroke: #d29922; stroke-width: 1.6; }
+      .box-ok { fill: #13291b; stroke: #3fb950; stroke-width: 1.6; }
+      .arr { stroke: #8b949e; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .arr-err { stroke: #f85149; stroke-width: 2; fill: none; marker-end: url(#arrow-err); }
+      .arr-ok { stroke: #3fb950; stroke-width: 2; fill: none; marker-end: url(#arrow-ok); }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8b949e"/>
+    </marker>
+    <marker id="arrow-err" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f85149"/>
+    </marker>
+    <marker id="arrow-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3fb950"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="980" height="650" rx="14"/>
+  <text x="26" y="38" class="h1">根因链路 vs 踩坑死胡同 vs 最终重启生效路径</text>
+  <text x="26" y="60" class="sub">基于实机 logcat -b events、uiautomator 与 /system/framework/services.jar 字节码实测验证</text>
+
+  <!-- Band 1: Root Cause -->
+  <rect class="band-err" x="24" y="78" width="932" height="172" rx="12"/>
+  <text x="42" y="104" class="h2" fill="#ff7b72">① 故障发生链路：10 个 Google 账号撑爆 Binder 500KB 上限 → 弹窗 2ms 死亡 → 回调永不返回</text>
+
+  <rect class="box" x="42" y="122" width="184" height="106" rx="8"/>
+  <text x="134" y="146" text-anchor="middle" class="h2">ChatGPT 邮箱登录页</text>
+  <text x="134" y="168" text-anchor="middle" class="mono">AutomaticCredentialDiscovery</text>
+  <text x="134" y="190" text-anchor="middle" class="txt">自动调 getCredential()</text>
+  <text x="134" y="210" text-anchor="middle" class="sub">isLoading=true（按钮全灰）</text>
+
+  <line class="arr" x1="226" y1="175" x2="256" y2="175"/>
+
+  <rect class="box" x="260" y="122" width="212" height="106" rx="8"/>
+  <text x="366" y="146" text-anchor="middle" class="h2">system_server</text>
+  <text x="366" y="168" text-anchor="middle" class="mono">CredentialManagerService</text>
+  <text x="366" y="190" text-anchor="middle" class="txt">强制查系统级 GoogleIdService</text>
+  <text x="366" y="210" text-anchor="middle" class="sub">打包 10 个账号+头像进 Intent</text>
+
+  <line class="arr-err" x1="472" y1="175" x2="502" y2="175"/>
+
+  <rect class="box-err" x="506" y="122" width="216" height="106" rx="8"/>
+  <text x="614" y="146" text-anchor="middle" class="h2" fill="#ff7b72">CredentialSelectorActivity</text>
+  <text x="614" y="168" text-anchor="middle" class="mono">Intent Extras &gt; 500KB</text>
+  <text x="614" y="190" text-anchor="middle" class="txt">2ms 报 am_wtf / error during init</text>
+  <text x="614" y="210" text-anchor="middle" class="sub">vivo 与原生 AOSP 弹窗均必崩</text>
+
+  <line class="arr-err" x1="722" y1="175" x2="752" y2="175"/>
+
+  <rect class="box-err" x="756" y="122" width="182" height="106" rx="8"/>
+  <text x="847" y="146" text-anchor="middle" class="h2" fill="#ff7b72">永远死锁转圈</text>
+  <text x="847" y="168" text-anchor="middle" class="txt">onCreate() 未执行</text>
+  <text x="847" y="190" text-anchor="middle" class="txt">ResultReceiver 无回调</text>
+  <text x="847" y="210" text-anchor="middle" class="sub">「继续」永久灰色 ProgressBar</text>
+
+  <!-- Band 2: Pitfall -->
+  <rect class="band-warn" x="24" y="268" width="932" height="164" rx="12"/>
+  <text x="42" y="294" class="h2" fill="#e3b341">② 为什么停用/冰箱冻结两个弹窗包 &amp; 不重启改配置都无效？</text>
+
+  <rect class="box-warn" x="42" y="312" width="286" height="100" rx="8"/>
+  <text x="185" y="336" text-anchor="middle" class="h2">只改配置不重启</text>
+  <text x="185" y="358" text-anchor="middle" class="mono">executeGetCredential() 不查开关</text>
+  <text x="185" y="380" text-anchor="middle" class="txt">SystemServer 仅在开机启动阶段检查</text>
+  <text x="185" y="400" text-anchor="middle" class="sub">运行中的 CredentialManagerService 仍在工作</text>
+
+  <rect class="box-warn" x="348" y="312" width="286" height="100" rx="8"/>
+  <text x="491" y="336" text-anchor="middle" class="h2">冰箱冻结 / pm disable-user 弹窗包</text>
+  <text x="491" y="358" text-anchor="middle" class="mono">CredentialManagerService 仍发 PendingIntent</text>
+  <text x="491" y="380" text-anchor="middle" class="txt">startIntentSender 遇停用组件静默丢弃</text>
+  <text x="491" y="400" text-anchor="middle" class="sub">不抛 SendIntentException → 依然死等回调</text>
+
+  <rect class="box-warn" x="654" y="312" width="284" height="100" rx="8"/>
+  <text x="796" y="336" text-anchor="middle" class="h2">换 Bitwarden / 关 Google 登录提示</text>
+  <text x="796" y="358" text-anchor="middle" class="mono">system.CredentialProviderService 强制查</text>
+  <text x="796" y="380" text-anchor="middle" class="txt">GoogleIdService 不受第三方凭据设置影响</text>
+  <text x="796" y="400" text-anchor="middle" class="sub">filterByAuthorizedAccounts=false 绕过提示开关</text>
+
+  <!-- Band 3: Working Fix -->
+  <rect class="band-ok" x="24" y="450" width="932" height="176" rx="12"/>
+  <text x="42" y="476" class="h2" fill="#56d364">③ 最终有效方案：override 关闭系统开关 + 重启一次 → 开机跳过故障服务 → 邮箱登录秒恢复</text>
+
+  <rect class="box-ok" x="42" y="494" width="220" height="110" rx="8"/>
+  <text x="152" y="518" text-anchor="middle" class="h2">Step 1 · 锁定关闭开关</text>
+  <text x="152" y="540" text-anchor="middle" class="mono">device_config override</text>
+  <text x="152" y="558" text-anchor="middle" class="mono">enable_credential_manager</text>
+  <text x="152" y="576" text-anchor="middle" class="mono">false</text>
+  <text x="152" y="594" text-anchor="middle" class="sub">防止云端同步改回 · 不动任何账号</text>
+
+  <line class="arr-ok" x1="262" y1="549" x2="292" y2="549"/>
+
+  <rect class="box-ok" x="296" y="494" width="212" height="110" rx="8"/>
+  <text x="402" y="518" text-anchor="middle" class="h2">Step 2 · 重启手机</text>
+  <text x="402" y="542" text-anchor="middle" class="mono">SystemServer.startOtherServices</text>
+  <text x="402" y="564" text-anchor="middle" class="txt">开机读到 false</text>
+  <text x="402" y="584" text-anchor="middle" class="txt">跳过启动 CredentialManagerService</text>
+
+  <line class="arr-ok" x1="508" y1="549" x2="538" y2="549"/>
+
+  <rect class="box-ok" x="542" y="494" width="194" height="110" rx="8"/>
+  <text x="639" y="518" text-anchor="middle" class="h2">Step 3 · 邮箱正常登录</text>
+  <text x="639" y="542" text-anchor="middle" class="txt">无 500KB 跨进程弹窗</text>
+  <text x="639" y="564" text-anchor="middle" class="txt">「继续」按钮立刻可点</text>
+  <text x="639" y="584" text-anchor="middle" class="sub">正常输入邮箱密码登录成功</text>
+
+  <line class="arr-ok" x1="736" y1="549" x2="766" y2="549"/>
+
+  <rect class="box" x="770" y="494" width="168" height="110" rx="8"/>
+  <text x="854" y="518" text-anchor="middle" class="h2">Step 4 · 无损恢复</text>
+  <text x="854" y="542" text-anchor="middle" class="mono">clear_override</text>
+  <text x="854" y="564" text-anchor="middle" class="txt">改回 true</text>
+  <text x="854" y="584" text-anchor="middle" class="sub">下次重启即完整还原</text>
+</svg>
